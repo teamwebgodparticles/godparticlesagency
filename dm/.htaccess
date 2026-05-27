@@ -1,0 +1,18 @@
+RewriteEngine On
+
+# Use /branding/ if this .htaccess file is located INSIDE the branding folder.
+# If it is in your root folder, leave it as /
+RewriteBase /dm/
+
+# 1. Redirect HTTP to HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# 2. Redirect non-www to www (Forcing HTTPS)
+RewriteCond %{HTTP_HOST} !^www\. [NC]
+RewriteRule ^(.*)$ https://www.%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# 3. If the request is not for a file or directory, redirect it to index.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.html [L]
